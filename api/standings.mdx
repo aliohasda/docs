@@ -1,0 +1,117 @@
+---
+title: "GET /standings — Current League Standings"
+sidebarTitle: "Standings"
+description: "Retrieve up-to-date league and division standings, including win-loss records, point differentials, and winning streaks."
+---
+
+The `/standings` endpoint returns the current standings table for any supported sport and league. Each entry in the standings includes the team's rank, record, points scored and allowed, and their current winning or losing streak.
+
+## Endpoint
+
+```
+GET https://api.sportsplatform.com/v1/standings
+```
+
+## Query Parameters
+
+<ParamField query="sport" type="string" required>
+  The sport to retrieve standings for. Accepted values: `nfl`, `nba`, `mlb`, `nhl`, `mls`. This parameter is required.
+</ParamField>
+
+<ParamField query="league" type="string">
+  Scope standings to a specific division or conference (for example, `AFC West`, `NFC`, `Eastern Conference`). When omitted, the response returns standings for the entire league grouped by division or conference.
+</ParamField>
+
+<ParamField query="season" type="string">
+  The season year to retrieve standings for (for example, `2024`). Defaults to the current active season.
+</ParamField>
+
+## Example Request
+
+```bash
+curl -X GET "https://api.sportsplatform.com/v1/standings?sport=nfl&league=AFC West" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+## Example Response
+
+```json
+{
+  "sport": "nfl",
+  "league": "AFC West",
+  "season": "2024",
+  "standings": [
+    {
+      "rank": 1,
+      "teamId": "kc-chiefs",
+      "teamName": "Kansas City Chiefs",
+      "wins": 9,
+      "losses": 2,
+      "ties": 0,
+      "winPct": 0.818,
+      "pointsFor": 287,
+      "pointsAgainst": 198,
+      "streak": "W4"
+    }
+  ]
+}
+```
+
+## Response Fields
+
+<ResponseField name="sport" type="string">
+  The sport these standings apply to.
+</ResponseField>
+
+<ResponseField name="league" type="string">
+  The division or conference these standings represent, as passed in the request.
+</ResponseField>
+
+<ResponseField name="season" type="string">
+  The season year these standings reflect.
+</ResponseField>
+
+<ResponseField name="standings" type="array">
+  An ordered array of team standing entries, sorted by rank ascending.
+
+  <Expandable title="Standing entry fields">
+    <ResponseField name="rank" type="integer">
+      The team's current rank within the division or conference. `1` indicates the top position.
+    </ResponseField>
+    <ResponseField name="teamId" type="string">
+      Unique team identifier. Use this with the [Teams](/api/teams) endpoint to fetch the full team profile.
+    </ResponseField>
+    <ResponseField name="teamName" type="string">
+      Full team name for display purposes.
+    </ResponseField>
+    <ResponseField name="wins" type="integer">
+      Number of wins in the current season.
+    </ResponseField>
+    <ResponseField name="losses" type="integer">
+      Number of losses in the current season.
+    </ResponseField>
+    <ResponseField name="ties" type="integer">
+      Number of tied games. Always `0` for sports without ties.
+    </ResponseField>
+    <ResponseField name="winPct" type="number">
+      Winning percentage as a decimal (for example, `0.818` represents 81.8%). Calculated as wins divided by games played.
+    </ResponseField>
+    <ResponseField name="pointsFor" type="integer">
+      Total points scored by the team in the current season.
+    </ResponseField>
+    <ResponseField name="pointsAgainst" type="integer">
+      Total points scored against the team in the current season.
+    </ResponseField>
+    <ResponseField name="streak" type="string">
+      The team's current winning or losing streak. The format is a letter followed by a number: `W4` means four consecutive wins, `L2` means two consecutive losses.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<Note>
+  Standings are updated after each completed game, typically within five minutes of the final whistle. During live games, standings reflect results up to and including the most recently completed game.
+</Note>
+
+<Tip>
+  Omit the `league` parameter to retrieve a full standings snapshot for all divisions or conferences in a sport. This is useful for rendering a complete standings page without making multiple requests.
+</Tip>

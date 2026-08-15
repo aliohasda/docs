@@ -1,0 +1,98 @@
+{
+  "projectType": "saas",
+  "projectName": "Sports Platform",
+  "projectDescription": "A comprehensive sports platform delivering live scores, stats, news, fantasy leagues, and personalized alerts for fans.",
+  "theme": "almond",
+  "primaryColor": "#ef7025",
+  "lightColor": "#eec9bc",
+  "darkColor": "#4fa1ab",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guide",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "account-setup"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/live-scores",
+              "features/stats",
+              "features/news",
+              "features/notifications"
+            ]
+          },
+          {
+            "group": "Fantasy Sports",
+            "pages": [
+              "fantasy/overview",
+              "fantasy/create-league",
+              "fantasy/draft",
+              "fantasy/manage-roster"
+            ]
+          },
+          {
+            "group": "Personalization",
+            "pages": [
+              "personalization/favorite-teams",
+              "personalization/alerts",
+              "personalization/profile"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "help/faq",
+              "help/troubleshooting"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api/overview",
+              "api/authentication"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api/scores",
+              "api/teams",
+              "api/players",
+              "api/standings",
+              "api/news"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Live scores and game updates across major sports leagues",
+    "In-depth player and team statistics",
+    "Breaking sports news and highlights",
+    "Fantasy league creation, drafting, and roster management",
+    "Personalized team and player notifications",
+    "Multi-sport coverage (NFL, NBA, MLB, NHL, Soccer, and more)",
+    "Historical stats and season archives",
+    "Public REST API for scores, teams, players, and standings"
+  ],
+  "publicApiSurface": [
+    "GET /api/scores — live and recent game scores",
+    "GET /api/teams — team information and rosters",
+    "GET /api/players — player profiles and stats",
+    "GET /api/standings — league standings",
+    "GET /api/news — latest sports news articles"
+  ]
+}

@@ -1,0 +1,185 @@
+---
+title: "GET /players — Player Profiles and Statistics"
+sidebarTitle: "Players"
+description: "Access detailed player profiles, biographical data, and season or game-level statistics for athletes across all supported sports."
+---
+
+The `/players` endpoints provide full player profiles including biographical information, current team, jersey number, and physical attributes. Use the stats sub-endpoint to retrieve season or game-level performance data for any player.
+
+## Endpoints
+
+```
+GET https://api.sportsplatform.com/v1/players
+GET https://api.sportsplatform.com/v1/players/{playerId}
+GET https://api.sportsplatform.com/v1/players/{playerId}/stats
+```
+
+## Query Parameters — List Players
+
+<ParamField query="sport" type="string">
+  Filter players by sport. Accepted values: `nfl`, `nba`, `mlb`, `nhl`, `mls`.
+</ParamField>
+
+<ParamField query="teamId" type="string">
+  Return only players who belong to a specific team. Use team IDs from the [Teams](/api/teams) endpoint (for example, `kc-chiefs`).
+</ParamField>
+
+<ParamField query="search" type="string">
+  Search players by name. Partial, case-insensitive matches are supported (for example, `mahom` matches `Patrick Mahomes`).
+</ParamField>
+
+<ParamField query="position" type="string">
+  Filter by position abbreviation (for example, `QB`, `WR`, `PG`, `LW`). Valid values vary by sport.
+</ParamField>
+
+## Path Parameters — Single Player and Stats
+
+<ParamField path="playerId" type="string" required>
+  The unique identifier for the player (for example, `p-mahomes`). You can find player IDs in team roster responses or list player results.
+</ParamField>
+
+## Query Parameters — Player Stats
+
+<ParamField query="season" type="string">
+  The season year to retrieve statistics for (for example, `2024`). Defaults to the current active season.
+</ParamField>
+
+<ParamField query="gameId" type="string">
+  Scope the stats response to a single game. Use game IDs from the [Scores](/api/scores) endpoint (for example, `nfl-2024-wk12-kc-buf`).
+</ParamField>
+
+## Example Request — Single Player
+
+```bash
+curl -X GET "https://api.sportsplatform.com/v1/players/p-mahomes" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+## Example Response — Single Player
+
+```json
+{
+  "id": "p-mahomes",
+  "name": "Patrick Mahomes",
+  "position": "QB",
+  "number": 15,
+  "teamId": "kc-chiefs",
+  "sport": "nfl",
+  "birthDate": "1995-09-17",
+  "height": "6'3\"",
+  "weight": "230 lbs",
+  "college": "Texas Tech",
+  "status": "active",
+  "photoUrl": "https://assets.sportsplatform.com/players/p-mahomes.png"
+}
+```
+
+## Example Response — Player Stats
+
+```json
+{
+  "playerId": "p-mahomes",
+  "season": "2024",
+  "stats": {
+    "gamesPlayed": 11,
+    "passingYards": 3142,
+    "touchdowns": 26,
+    "interceptions": 5,
+    "completionPct": 67.4,
+    "passer_rating": 104.2
+  }
+}
+```
+
+<Note>
+  Statistical categories in the `stats` object vary by sport and position. A quarterback's stats include `passingYards` and `passer_rating`, while a basketball player's stats include `pointsPerGame` and `rebounds`. Refer to the sport-specific stat schema in the extended API reference for a full list of fields.
+</Note>
+
+## Response Fields — Player Profile
+
+<ResponseField name="id" type="string">
+  Unique identifier for the player. Use this as `playerId` in path parameters across other endpoints.
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  Player's full legal name.
+</ResponseField>
+
+<ResponseField name="position" type="string">
+  Position abbreviation (for example, `QB`, `WR`, `PG`).
+</ResponseField>
+
+<ResponseField name="number" type="integer">
+  Current jersey number.
+</ResponseField>
+
+<ResponseField name="teamId" type="string">
+  Identifier of the player's current team. Use this with the [Teams](/api/teams) endpoint for full team details.
+</ResponseField>
+
+<ResponseField name="sport" type="string">
+  The sport the player competes in.
+</ResponseField>
+
+<ResponseField name="birthDate" type="string">
+  Player's date of birth in `YYYY-MM-DD` format.
+</ResponseField>
+
+<ResponseField name="height" type="string">
+  Player's height in feet and inches (for example, `6'3"`).
+</ResponseField>
+
+<ResponseField name="weight" type="string">
+  Player's weight including unit (for example, `230 lbs`).
+</ResponseField>
+
+<ResponseField name="college" type="string">
+  College or university attended before entering the professional league. May be `null` for international players.
+</ResponseField>
+
+<ResponseField name="status" type="string">
+  Current roster status. Common values: `active`, `injured`, `suspended`, `retired`.
+</ResponseField>
+
+<ResponseField name="photoUrl" type="string">
+  URL to the player's headshot image hosted on the Sports Platform CDN.
+</ResponseField>
+
+## Response Fields — Player Stats
+
+<ResponseField name="playerId" type="string">
+  The player's unique identifier, matching the profile endpoint.
+</ResponseField>
+
+<ResponseField name="season" type="string">
+  The season year the statistics represent (for example, `2024`).
+</ResponseField>
+
+<ResponseField name="stats" type="object">
+  A map of statistical categories and their values for the specified season or game. Keys and value types depend on the player's sport and position.
+
+  <Expandable title="Example NFL QB stat fields">
+    <ResponseField name="gamesPlayed" type="integer">
+      Number of games the player has appeared in during the season.
+    </ResponseField>
+    <ResponseField name="passingYards" type="integer">
+      Total passing yards accumulated.
+    </ResponseField>
+    <ResponseField name="touchdowns" type="integer">
+      Total touchdowns thrown.
+    </ResponseField>
+    <ResponseField name="interceptions" type="integer">
+      Total interceptions thrown.
+    </ResponseField>
+    <ResponseField name="completionPct" type="number">
+      Completion percentage as a decimal (for example, `67.4` represents 67.4%).
+    </ResponseField>
+    <ResponseField name="passer_rating" type="number">
+      NFL passer rating calculated using the standard formula.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<Tip>
+  To compare a player's performance in a single game against their season averages, make two requests: one without `gameId` for season totals and one with a specific `gameId` for game-level data.
+</Tip>

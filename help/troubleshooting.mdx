@@ -1,0 +1,99 @@
+---
+title: "Troubleshoot Common Issues on Sports Platform"
+sidebarTitle: "Troubleshooting"
+description: "Step-by-step fixes for the most common problems including scores not updating, missing notifications, login failures, and slow performance."
+---
+
+If something is not working as expected, start with the relevant section below. Each issue includes a cause explanation and a clear resolution path. If none of these solutions resolve your problem, contact support using the details at the bottom of this page.
+
+<AccordionGroup>
+  <Accordion title="Scores not updating">
+    Live scores refresh every **30 seconds** during active games. If a score appears frozen, work through these steps:
+
+    1. Check your internet connection — open another site to confirm you are online.
+    2. Hard-refresh the page using **Ctrl+Shift+R** (Windows/Linux) or **Cmd+Shift+R** (Mac) to bypass the browser cache and force a fresh data pull.
+    3. If you are on the mobile app, pull down on the score card to trigger a manual refresh.
+    4. Confirm the game is actually in progress by checking the **Schedule** tab — a game shown as "Scheduled" has not started yet and will not show live scoring.
+
+    If scores remain stuck after a confirmed live game, the issue may be a temporary outage on our data feed. Check the platform's status page at **status.sportsplatform.com** for any active incidents.
+  </Accordion>
+
+  <Accordion title="Push notifications not arriving">
+    Missing push notifications are almost always caused by a permission setting at the browser or OS level. Check each layer in order:
+
+    1. **Browser permission** — In Chrome or Edge, go to **Settings > Privacy and Security > Site Settings > Notifications** and confirm that `sportsplatform.com` is set to **Allow**. In Firefox, check **Settings > Privacy & Security > Permissions > Notifications**.
+    2. **OS notification settings** — On Windows, open **Settings > System > Notifications** and ensure your browser is allowed to send notifications. On macOS, check **System Settings > Notifications**. On mobile, confirm the app has notification permission under your device's app settings.
+    3. **In-app quiet hours** — Open **Settings > Alerts > Quiet Hours** and confirm no quiet-hours window is currently active.
+    4. **Alert toggles** — Go to **Settings > Alerts** and verify that the relevant alert types are toggled on for the team or player in question.
+
+    After confirming all four layers, trigger a test notification using the **Send Test** button at the top of the Alerts settings page.
+  </Accordion>
+
+  <Accordion title="Can't log in">
+    If you cannot sign in to your account, work through the following checks:
+
+    1. **Verify your credentials** — Make sure you are using the exact email address registered to your account. Passwords are case-sensitive.
+    2. **Use Forgot Password** — On the login screen, click **Forgot Password**, enter your email, and follow the reset link sent to your inbox.
+    3. **Check your login method** — If you originally signed up using **Continue with Google**, **Continue with Apple**, or **Continue with Facebook**, use that same button instead of entering a password. Email/password login will not work for social-signup accounts unless you have explicitly set a password in **Settings > Security**.
+    4. **Account status** — If you believe your account may have been suspended or deleted, contact support with the email address you used to register.
+  </Accordion>
+
+  <Accordion title="Fantasy lineup changes not saving">
+    Lineup changes that do not persist are usually caused by one of three issues:
+
+    1. **Lineup lock** — Check the lock time displayed at the top of your lineup card. If the first game of the slate has already started, that slot is locked and cannot be changed for the current contest period.
+    2. **Connection issue** — A slow or interrupted connection can cause saves to fail silently. Confirm your connection is stable, make the change again, and wait for the green **Saved** confirmation badge before navigating away.
+    3. **Stale browser cache** — Clear your browser cache (**Ctrl+Shift+Delete** on Windows or **Cmd+Shift+Delete** on Mac), reload the page, and re-enter your lineup changes.
+
+    If none of these apply, try the change in the mobile app, which uses a different save mechanism than the web interface.
+  </Accordion>
+
+  <Accordion title="Missing or incorrect stats">
+    Stats are sourced from official league data feeds and are generally reliable, but two timing factors can affect what you see:
+
+    1. **Post-game delay** — Final box score stats can take up to **15 minutes** after the final whistle to fully populate, as the official scorer reviews and certifies play-by-play data.
+    2. **In-game estimates** — Some advanced metrics shown during live games are projections that get replaced by official numbers once the game ends. Refresh the stats page after game end to see certified figures.
+
+    If you notice a stat that appears clearly incorrect after the post-game window has passed, click the **Report Issue** button on the stats page (located in the top-right of any stats table). Our data team reviews all reports within 48 hours and corrects confirmed errors.
+  </Accordion>
+
+  <Accordion title="App running slowly or crashing">
+    Performance problems are most often caused by an outdated app version or an overloaded cache:
+
+    1. **Update the app** — Open the App Store or Google Play, search for "Sports Platform," and install any available update. Most performance fixes ship in minor updates.
+    2. **Clear the cache** — On iOS, go to **iPhone Settings > Sports Platform > Clear Cache**. On Android, go to **Device Settings > Apps > Sports Platform > Storage > Clear Cache**. In the web browser, clear your cache via **Ctrl+Shift+Delete** (Windows) or **Cmd+Shift+Delete** (Mac).
+    3. **Check device requirements** — The mobile app requires iOS 15 or later, or Android 10 or later. Running the app on an older OS version may cause instability.
+    4. **Restart the app** — Force-close the app and reopen it. If crashes persist after updating and clearing the cache, uninstall and reinstall the app — your data is stored in the cloud and will sync back on first login.
+  </Accordion>
+
+  <Accordion title="News feed not personalizing">
+    The personalized feed prioritizes content from teams and players you follow. If your feed still looks generic, check the following:
+
+    1. **Minimum follows** — The personalization engine requires you to follow **at least 2 teams** to generate a meaningful ranked feed. Go to **Teams** and follow the teams you care about.
+    2. **Refresh the feed** — Pull down on the feed (mobile) or click the refresh icon (web) to trigger an immediate re-ranking based on your current follows.
+    3. **Preference update window** — After following new teams or players, the feed ranking algorithm may take up to **24 hours** to fully reflect your preferences as it gathers signal from your browsing behavior.
+
+    If the feed still does not personalize after 24 hours and you follow at least two teams, try logging out and back in to force a preference sync.
+  </Accordion>
+
+  <Accordion title="API returning errors">
+    If your API integration is returning errors, work through these checks:
+
+    1. **Validate your API key** — Copy your key from **Settings > Developer** and confirm it matches exactly what you are sending. Keys are case-sensitive and must be passed in the `Authorization: Bearer <key>` header.
+    2. **Check rate limits** — Free-tier API keys are limited to 100 requests per minute. If you exceed this, the API returns a `429 Too Many Requests` response. Add exponential backoff to your retry logic and consider upgrading to a higher-tier plan for increased limits.
+    3. **Verify the endpoint and parameters** — Review the request against the [API reference documentation](/api/overview) to confirm the endpoint path, required query parameters, and expected data types are correct.
+    4. **Check platform status** — If you are receiving `503 Service Unavailable` errors, visit **status.sportsplatform.com** to see if there is an ongoing API incident.
+
+    For persistent API issues not resolved by the above steps, include your API key (masked), the full request URL, the response body, and the response status code when contacting support.
+  </Accordion>
+</AccordionGroup>
+
+## Contact Support
+
+If the steps above did not resolve your issue, the support team is ready to help.
+
+<Note>
+  **Email:** support@sportsplatform.com
+
+  Send a detailed description of your issue, including the steps you have already tried, your device and browser/app version, and any error messages you see. The support team responds to all inquiries **within 24 hours on business days**.
+</Note>

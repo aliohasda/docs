@@ -1,0 +1,143 @@
+---
+title: "GET /teams — Team Profiles and Roster Data"
+sidebarTitle: "Teams"
+description: "Retrieve team profiles, roster details, win-loss records, and metadata for any team across all supported sports and leagues."
+---
+
+The `/teams` endpoints let you look up comprehensive team information including roster composition, stadium details, team colors, and current season records. Use the list endpoint to browse or search teams, and the single-team endpoint to fetch the complete profile for a specific team.
+
+## Endpoints
+
+```
+GET https://api.sportsplatform.com/v1/teams
+GET https://api.sportsplatform.com/v1/teams/{teamId}
+```
+
+## Query Parameters — List Teams
+
+<ParamField query="sport" type="string">
+  Filter teams by sport. Accepted values: `nfl`, `nba`, `mlb`, `nhl`, `mls`. Omit to return teams across all sports.
+</ParamField>
+
+<ParamField query="league" type="string">
+  Filter teams by a specific league or division (for example, `AFC West`, `Eastern Conference`).
+</ParamField>
+
+<ParamField query="search" type="string">
+  Search for teams by name. The search is case-insensitive and matches partial strings (for example, `chief` matches `Kansas City Chiefs`).
+</ParamField>
+
+## Path Parameters — Single Team
+
+<ParamField path="teamId" type="string" required>
+  The unique identifier for the team you want to retrieve (for example, `kc-chiefs`). You can find team IDs in list responses or in game score data from the [Scores](/api/scores) endpoint.
+</ParamField>
+
+## Example Request
+
+```bash
+curl -X GET "https://api.sportsplatform.com/v1/teams/kc-chiefs" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+## Example Response
+
+```json
+{
+  "id": "kc-chiefs",
+  "name": "Kansas City Chiefs",
+  "abbreviation": "KC",
+  "sport": "nfl",
+  "league": "AFC West",
+  "city": "Kansas City",
+  "stadium": "Arrowhead Stadium",
+  "logoUrl": "https://assets.sportsplatform.com/logos/kc-chiefs.png",
+  "colors": ["#E31837", "#FFB612"],
+  "record": { "wins": 9, "losses": 2, "ties": 0 },
+  "roster": [
+    {
+      "playerId": "p-mahomes",
+      "name": "Patrick Mahomes",
+      "position": "QB",
+      "number": 15
+    }
+  ]
+}
+```
+
+## Response Fields
+
+<ResponseField name="id" type="string">
+  Unique identifier for the team. Use this value as `teamId` in path parameters or as a filter in other endpoints.
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  Full official team name.
+</ResponseField>
+
+<ResponseField name="abbreviation" type="string">
+  Short team abbreviation used in scoreboards and game data (for example, `KC`).
+</ResponseField>
+
+<ResponseField name="sport" type="string">
+  The sport this team competes in (for example, `nfl`).
+</ResponseField>
+
+<ResponseField name="league" type="string">
+  The division or conference the team belongs to (for example, `AFC West`).
+</ResponseField>
+
+<ResponseField name="city" type="string">
+  The city or metropolitan area the team represents.
+</ResponseField>
+
+<ResponseField name="stadium" type="string">
+  Name of the team's home stadium or arena.
+</ResponseField>
+
+<ResponseField name="logoUrl" type="string">
+  URL to the team's official logo image hosted on the Sports Platform CDN.
+</ResponseField>
+
+<ResponseField name="colors" type="array">
+  Array of the team's official brand colors as hex codes.
+</ResponseField>
+
+<ResponseField name="record" type="object">
+  The team's current season win-loss record.
+
+  <Expandable title="Record fields">
+    <ResponseField name="wins" type="integer">
+      Number of wins in the current season.
+    </ResponseField>
+    <ResponseField name="losses" type="integer">
+      Number of losses in the current season.
+    </ResponseField>
+    <ResponseField name="ties" type="integer">
+      Number of tied games in the current season. Always `0` for sports that do not allow ties.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="roster" type="array">
+  A summary list of players currently on the team's active roster.
+
+  <Expandable title="Roster player fields">
+    <ResponseField name="playerId" type="string">
+      Unique player identifier. Use this with the [Players](/api/players) endpoint to fetch full player profiles and statistics.
+    </ResponseField>
+    <ResponseField name="name" type="string">
+      Player's full name.
+    </ResponseField>
+    <ResponseField name="position" type="string">
+      Player's position abbreviation (for example, `QB`, `WR`, `PG`, `C`).
+    </ResponseField>
+    <ResponseField name="number" type="integer">
+      Player's jersey number.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<Tip>
+  The roster returned here contains summary data only. To get complete biographical details and season statistics for a player, call `GET /players/{playerId}` using the `playerId` from this response.
+</Tip>

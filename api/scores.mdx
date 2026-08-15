@@ -1,0 +1,152 @@
+---
+title: "GET /scores — Live and Recent Game Scores"
+sidebarTitle: "Scores"
+description: "Fetch live and recently completed game scores across all supported sports, filtered by sport, date, status, or league."
+---
+
+The `/scores` endpoint returns live in-progress scores and results for recently completed games across every sport the platform supports. Use it to power real-time scoreboards, game tickers, or post-game summaries in your application.
+
+## Endpoint
+
+```
+GET https://api.sportsplatform.com/v1/scores
+```
+
+## Query Parameters
+
+<ParamField query="sport" type="string">
+  Filter results to a single sport. Accepted values: `nfl`, `nba`, `mlb`, `nhl`, `mls`. Omit this parameter to receive scores across all sports.
+</ParamField>
+
+<ParamField query="date" type="string">
+  Return games played on a specific date. Provide the date in `YYYY-MM-DD` format (for example, `2024-11-17`). Defaults to today's date in UTC.
+</ParamField>
+
+<ParamField query="status" type="string">
+  Filter by game status. Accepted values: `live`, `final`, `scheduled`. Omit to receive games in all statuses.
+</ParamField>
+
+<ParamField query="league" type="string">
+  Filter by a specific league identifier (for example, `afc-west` or `eastern-conference`). Use the [Teams](/api/teams) endpoint to look up valid league IDs.
+</ParamField>
+
+<ParamField query="limit" type="integer">
+  Number of game results to return per page. Default: `20`. Maximum: `100`.
+</ParamField>
+
+<ParamField query="page" type="integer">
+  Page number for paginated results. Default: `1`.
+</ParamField>
+
+## Example Request
+
+```bash
+curl -X GET "https://api.sportsplatform.com/v1/scores?sport=nfl&status=live" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+## Example Response
+
+```json
+{
+  "data": [
+    {
+      "gameId": "nfl-2024-wk12-kc-buf",
+      "sport": "nfl",
+      "status": "live",
+      "period": "Q3",
+      "clock": "8:42",
+      "homeTeam": {
+        "id": "kc-chiefs",
+        "name": "Kansas City Chiefs",
+        "abbreviation": "KC",
+        "score": 21
+      },
+      "awayTeam": {
+        "id": "buf-bills",
+        "name": "Buffalo Bills",
+        "abbreviation": "BUF",
+        "score": 17
+      },
+      "startTime": "2024-11-17T18:00:00Z",
+      "venue": "Arrowhead Stadium"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "total": 8
+  }
+}
+```
+
+## Response Fields
+
+<ResponseField name="data" type="array">
+  An array of game score objects matching your query.
+
+  <Expandable title="Game object fields">
+    <ResponseField name="gameId" type="string">
+      Unique identifier for the game. Use this ID to cross-reference other endpoints.
+    </ResponseField>
+    <ResponseField name="sport" type="string">
+      The sport this game belongs to (for example, `nfl`, `nba`).
+    </ResponseField>
+    <ResponseField name="status" type="string">
+      Current game status: `live`, `final`, or `scheduled`.
+    </ResponseField>
+    <ResponseField name="period" type="string">
+      Current period or quarter of the game (for example, `Q3`, `H2`, `OT`). Present only when `status` is `live`.
+    </ResponseField>
+    <ResponseField name="clock" type="string">
+      Remaining time in the current period, formatted as `MM:SS`. Present only when `status` is `live`.
+    </ResponseField>
+    <ResponseField name="homeTeam" type="object">
+      Score and identity information for the home team.
+
+      <Expandable title="homeTeam fields">
+        <ResponseField name="id" type="string">
+          Unique team identifier. Use this to query the [Teams](/api/teams) endpoint.
+        </ResponseField>
+        <ResponseField name="name" type="string">
+          Full team name (for example, `Kansas City Chiefs`).
+        </ResponseField>
+        <ResponseField name="abbreviation" type="string">
+          Short team abbreviation (for example, `KC`).
+        </ResponseField>
+        <ResponseField name="score" type="integer">
+          Current score for the home team.
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+    <ResponseField name="awayTeam" type="object">
+      Score and identity information for the away team. Contains the same fields as `homeTeam`.
+    </ResponseField>
+    <ResponseField name="startTime" type="string">
+      Scheduled or actual game start time in ISO 8601 format (UTC).
+    </ResponseField>
+    <ResponseField name="venue" type="string">
+      Name of the stadium or arena where the game is played.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="pagination" type="object">
+  Pagination metadata for the current response.
+
+  <Expandable title="Pagination fields">
+    <ResponseField name="page" type="integer">
+      The current page number returned.
+    </ResponseField>
+    <ResponseField name="limit" type="integer">
+      The number of results per page as requested.
+    </ResponseField>
+    <ResponseField name="total" type="integer">
+      Total number of games matching your query across all pages.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<Note>
+  Live scores are refreshed approximately every 30 seconds. For real-time applications, poll this endpoint at a cadence that respects your plan's rate limit. Pro and Enterprise plans support higher polling frequencies.
+</Note>

@@ -1,0 +1,92 @@
+---
+title: "Sports Platform REST API Reference Overview"
+sidebarTitle: "Overview"
+description: "Explore the Sports Platform REST API to access live scores, team and player data, league standings, and breaking sports news."
+---
+
+The Sports Platform REST API gives you programmatic access to real-time and historical sports data, including live game scores, team rosters, player statistics, league standings, and news articles. Every response is returned as JSON, making it straightforward to integrate into any language or framework.
+
+## Base URL
+
+All API requests are made to the following base URL:
+
+```
+https://api.sportsplatform.com/v1
+```
+
+<Note>
+  Always include the `/v1/` path segment in every request. As the API evolves, new versions will be released under `/v2/`, `/v3/`, and so on. Pinning to a version ensures your integration remains stable when breaking changes are introduced.
+</Note>
+
+## Authentication
+
+Authenticate every request by passing your API key as a Bearer token in the `Authorization` header:
+
+```
+Authorization: Bearer YOUR_API_KEY
+```
+
+To obtain an API key, sign up at [sportsplatform.com/signup](https://sportsplatform.com/signup) and navigate to **Settings > API Keys**. For full details on authentication, key rotation, and security best practices, see the [Authentication](/api/authentication) page.
+
+## Response Format
+
+All responses are JSON objects. Successful list responses include a `data` array and a `pagination` object. Single-resource responses return the resource object directly.
+
+## Rate Limits
+
+Your plan determines how many requests you can make per minute and per day.
+
+| Plan       | Requests / min | Requests / day |
+|------------|---------------|----------------|
+| Free       | 100           | 10,000         |
+| Pro        | 1,000         | 500,000        |
+| Enterprise | Unlimited     | Unlimited      |
+
+When you exceed your rate limit, the API returns a `429` status code. Check the `retryAfter` field in the error response to know how long to wait before retrying.
+
+## Error Responses
+
+All errors follow a consistent envelope format:
+
+```json
+{
+  "error": {
+    "code": "RATE_LIMIT_EXCEEDED",
+    "message": "You have exceeded your rate limit. Retry after 60 seconds.",
+    "retryAfter": 60
+  }
+}
+```
+
+### Common Error Codes
+
+| Code                 | HTTP Status | Description                                    |
+|----------------------|-------------|------------------------------------------------|
+| `UNAUTHORIZED`       | 401         | Invalid or missing API key                     |
+| `FORBIDDEN`          | 403         | Feature not available on your current plan     |
+| `NOT_FOUND`          | 404         | The requested resource does not exist          |
+| `RATE_LIMIT_EXCEEDED`| 429         | You have exceeded your rate limit              |
+| `INTERNAL_ERROR`     | 500         | An unexpected error occurred on the server     |
+
+<Tip>
+  Build retry logic into your client for `429` and `500` errors. Use exponential backoff and respect the `retryAfter` value when it is present.
+</Tip>
+
+## Explore the API
+
+Jump into any endpoint reference to see full parameter definitions, example requests, and annotated response schemas.
+
+<CardGroup cols={2}>
+  <Card title="Scores" icon="futbol" href="/api/scores">
+    Retrieve live and recently completed game scores across all supported sports.
+  </Card>
+  <Card title="Teams" icon="shield-halved" href="/api/teams">
+    Look up team profiles, rosters, records, and metadata.
+  </Card>
+  <Card title="Players" icon="person-running" href="/api/players">
+    Access player profiles, biographical data, and season statistics.
+  </Card>
+  <Card title="Standings" icon="ranking-star" href="/api/standings">
+    Get current league and division standings for any supported sport.
+  </Card>
+</CardGroup>
