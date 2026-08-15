@@ -1,7 +1,7 @@
 ---
-title: "GET /players — Player Profiles and Statistics"
+title: "GET /players — Full Player Profiles and Season Statistics"
 sidebarTitle: "Players"
-description: "Access detailed player profiles, biographical data, and season or game-level statistics for athletes across all supported sports."
+description: "Access full player profiles, biographical data, and season or game-level performance statistics for athletes across all supported sports."
 ---
 
 The `/players` endpoints provide full player profiles including biographical information, current team, jersey number, and physical attributes. Use the stats sub-endpoint to retrieve season or game-level performance data for any player.
@@ -30,6 +30,14 @@ GET https://api.sportsplatform.com/v1/players/{playerId}/stats
 
 <ParamField query="position" type="string">
   Filter by position abbreviation (for example, `QB`, `WR`, `PG`, `LW`). Valid values vary by sport.
+</ParamField>
+
+<ParamField query="limit" type="integer">
+  Number of players to return per page. Default: `20`. Maximum: `100`.
+</ParamField>
+
+<ParamField query="page" type="integer">
+  Page number for paginated results. Default: `1`.
 </ParamField>
 
 ## Path Parameters — Single Player and Stats
@@ -74,6 +82,13 @@ curl -X GET "https://api.sportsplatform.com/v1/players/p-mahomes" \
 }
 ```
 
+## Example Request — Player Stats
+
+```bash
+curl -X GET "https://api.sportsplatform.com/v1/players/p-mahomes/stats?season=2024" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
 ## Example Response — Player Stats
 
 ```json
@@ -86,13 +101,13 @@ curl -X GET "https://api.sportsplatform.com/v1/players/p-mahomes" \
     "touchdowns": 26,
     "interceptions": 5,
     "completionPct": 67.4,
-    "passer_rating": 104.2
+    "passerRating": 104.2
   }
 }
 ```
 
 <Note>
-  Statistical categories in the `stats` object vary by sport and position. A quarterback's stats include `passingYards` and `passer_rating`, while a basketball player's stats include `pointsPerGame` and `rebounds`. Refer to the sport-specific stat schema in the extended API reference for a full list of fields.
+  Statistical categories in the `stats` object vary by sport and position. A quarterback's stats include `passingYards` and `passerRating`, while a basketball player's stats include `pointsPerGame` and `rebounds`. Refer to the sport-specific stat schema in the extended API reference for a full list of fields.
 </Note>
 
 ## Response Fields — Player Profile
@@ -174,7 +189,7 @@ curl -X GET "https://api.sportsplatform.com/v1/players/p-mahomes" \
     <ResponseField name="completionPct" type="number">
       Completion percentage as a decimal (for example, `67.4` represents 67.4%).
     </ResponseField>
-    <ResponseField name="passer_rating" type="number">
+    <ResponseField name="passerRating" type="number">
       NFL passer rating calculated using the standard formula.
     </ResponseField>
   </Expandable>

@@ -1,7 +1,7 @@
 ---
-title: "GET /teams — Team Profiles and Roster Data"
+title: "Team Profiles and Roster Data — GET /teams Endpoint"
 sidebarTitle: "Teams"
-description: "Retrieve team profiles, roster details, win-loss records, and metadata for any team across all supported sports and leagues."
+description: "Retrieve team profiles, roster details, win-loss records, and metadata for teams across all supported sports, leagues, and divisions."
 ---
 
 The `/teams` endpoints let you look up comprehensive team information including roster composition, stadium details, team colors, and current season records. Use the list endpoint to browse or search teams, and the single-team endpoint to fetch the complete profile for a specific team.
@@ -25,6 +25,14 @@ GET https://api.sportsplatform.com/v1/teams/{teamId}
 
 <ParamField query="search" type="string">
   Search for teams by name. The search is case-insensitive and matches partial strings (for example, `chief` matches `Kansas City Chiefs`).
+</ParamField>
+
+<ParamField query="limit" type="integer">
+  Number of teams to return per page. Default: `20`. Maximum: `100`.
+</ParamField>
+
+<ParamField query="page" type="integer">
+  Page number for paginated results. Default: `1`.
 </ParamField>
 
 ## Path Parameters — Single Team

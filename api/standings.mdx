@@ -1,7 +1,7 @@
 ---
-title: "GET /standings — Current League Standings"
+title: "GET /standings — Live League and Division Standings"
 sidebarTitle: "Standings"
-description: "Retrieve up-to-date league and division standings, including win-loss records, point differentials, and winning streaks."
+description: "Retrieve up-to-date league and division standings for any supported sport, including win-loss records, point differentials, and streaks."
 ---
 
 The `/standings` endpoint returns the current standings table for any supported sport and league. Each entry in the standings includes the team's rank, record, points scored and allowed, and their current winning or losing streak.
@@ -29,7 +29,7 @@ GET https://api.sportsplatform.com/v1/standings
 ## Example Request
 
 ```bash
-curl -X GET "https://api.sportsplatform.com/v1/standings?sport=nfl&league=AFC West" \
+curl -X GET "https://api.sportsplatform.com/v1/standings?sport=nfl&league=AFC%20West" \
   -H "Authorization: Bearer YOUR_API_KEY"
 ```
 

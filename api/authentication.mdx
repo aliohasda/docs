@@ -1,7 +1,7 @@
 ---
-title: "Authenticate Your API Requests with API Keys"
+title: "API Key Authentication for the Sports Platform REST API"
 sidebarTitle: "Authentication"
-description: "Learn how to generate an API key, pass it as a Bearer token, and follow security best practices to keep your credentials safe."
+description: "Learn how to generate an API key, attach it as a Bearer token to every request, and follow security best practices to protect your credentials."
 ---
 
 Every request to the Sports Platform API must include a valid API key. The API uses Bearer token authentication — you pass your key in the `Authorization` header of each HTTP request. There are no cookies, sessions, or OAuth flows required.
@@ -75,7 +75,7 @@ Rotate your key periodically or immediately if you suspect it has been compromis
     Click **Generate New Key** and label it clearly to distinguish it from the key you are replacing.
   </Step>
   <Step title="Update your application">
-    Replace the old key value in all environments — update your environment variables, secrets manager, and any CI/CD pipeline configurations.
+    Replace the old key value in all environments — update your environment variables and secrets manager entries wherever the key is used.
   </Step>
   <Step title="Revoke the old key">
     Once your application is confirmed working with the new key, click **Revoke** next to the old key. Revocation is immediate and permanent.
